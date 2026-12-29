@@ -120,7 +120,7 @@ public class GenericPipeBlock extends Block implements IBE<GenericPipeBlockEntit
         for (int i = 1; i <= 6; i++) {
             BlockState blockState = pLevel.getBlockState(currentPos);
             float pVolume = (soundtype.getVolume() + 1.0F) / 2.0F;
-            SoundEvent growSound = SoundEvents.NOTE_BLOCK_XYLOPHONE.get();
+            SoundEvent growSound = SoundEvents.NOTE_BLOCK_XYLOPHONE;
             SoundEvent hitSound = soundtype.getHitSound();
 
             if (blockState.getBlock() instanceof GenericExtensionBlock) {
@@ -139,7 +139,7 @@ public class GenericPipeBlock extends Block implements IBE<GenericPipeBlockEntit
                 currentPos = currentPos.above();
                 continue;
             }
-            if (!blockState.canBeReplaced())
+            if (!blockState.getMaterial().isReplaceable())
                 return;
 
             pLevel.setBlock(currentPos, this.extensionBlock.get().defaultBlockState()

@@ -1,8 +1,6 @@
 package com.finchy.pipeorgans.mixin;
 
 import com.finchy.pipeorgans.init.AllTags;
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.content.fluids.tank.BoilerData;
@@ -13,10 +11,9 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(value = BoilerData.class, remap = false)
 public class BoilerDataEvaluateMixin {
 
-    @Definition(id = "STEAM_WHISTLE", field = "Lcom/simibubi/create/AllBlocks;STEAM_WHISTLE:Lcom/tterrag/registrate/util/entry/BlockEntry;")
-    @Definition(id = "has", method = "Lcom/tterrag/registrate/util/entry/BlockEntry;has(Lnet/minecraft/world/level/block/state/BlockState;)Z")
-    @Expression("STEAM_WHISTLE.has(?)")
-    @ModifyExpressionValue(method = "evaluate", at = @At("MIXINEXTRAS:EXPRESSION"))
+    // evaluate() calls STEAM_ENGINE.has first (0), then STEAM_WHISTLE.has (1)
+    @ModifyExpressionValue(method = "evaluate", at = @At(value = "INVOKE", ordinal = 1,
+            target = "Lcom/tterrag/registrate/util/entry/BlockEntry;has(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
     private boolean checkOtherWhistleBlocks(boolean original, @Local(ordinal=1) BlockState attachedState) {
         return original
                 || attachedState.is(AllTags.Blocks.VALID_WHISTLES);

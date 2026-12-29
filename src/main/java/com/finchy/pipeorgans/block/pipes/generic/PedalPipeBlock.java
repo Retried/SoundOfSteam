@@ -42,7 +42,7 @@ public class PedalPipeBlock extends GenericPipeBlock {
         BlockPos currentPos = pPos.above();
 
         float pVolume = (soundtype.getVolume() + 1.0F) / 2.0F;
-        SoundEvent growSound = SoundEvents.NOTE_BLOCK_XYLOPHONE.get();
+        SoundEvent growSound = SoundEvents.NOTE_BLOCK_XYLOPHONE;
         SoundEvent hitSound = soundtype.getHitSound();
 
         for (int i = 1; i <= 12; i+=1) {
@@ -54,7 +54,7 @@ public class PedalPipeBlock extends GenericPipeBlock {
             }
 
             // if pos is not extension (air)
-            if (!blockState.canBeReplaced())
+            if (!blockState.getMaterial().isReplaceable())
                 return;
 
             pLevel.setBlock(currentPos, AllBlocks.SUBBASS_EXTENSION.get().defaultBlockState()

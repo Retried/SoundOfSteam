@@ -11,3 +11,7 @@
 <p>
 <b>Create: Sound of Steam</b> is a Create addon that adds many pipe organ stops to Minecraft.
 </p>
+
+<p>
+This branch is an unofficial port of version 0.5.1 to Minecraft 1.19.2 (Forge 43, Create 0.5.1.i). The original authors do not support it, so please do not report its bugs to them. Changes are listed in <a href="CHANGELOG.md">CHANGELOG.md</a>.
+</p>

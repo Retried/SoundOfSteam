@@ -1,40 +1,40 @@
 package com.finchy.pipeorgans.init;
 
 import com.finchy.pipeorgans.PipeOrgans;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import org.jetbrains.annotations.NotNull;
 
 public class AllCreativeModeTabs {
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, PipeOrgans.MOD_ID);
 
-    public static final RegistryObject<CreativeModeTab> PIPE_ORGANS = CREATIVE_MODE_TABS.register("pipe_organs",
-            () -> CreativeModeTab.builder()
-                    .icon(() -> new ItemStack(AllBlocks.DIAPASON.get()))
-                    .title(Component.translatable("pipeorgans.creativetab.pipes"))
-                    .displayItems((itemDisplayParameters, output) -> {
+    public static final CreativeModeTab PIPE_ORGANS = new CreativeModeTab(PipeOrgans.MOD_ID + ".pipe_organs") {
 
-                        output.accept(AllBlocks.PICCOLO.get());
-                        output.accept(AllBlocks.DIAPASON.get());
-                        output.accept(AllBlocks.TROMPETTE.get());
-                        output.accept(AllBlocks.GEDECKT.get());
-                        output.accept(AllBlocks.GAMBA.get());
-                        output.accept(AllBlocks.NASARD.get());
-                        output.accept(AllBlocks.SUBBASS.get());
-                        output.accept(com.simibubi.create.AllBlocks.STEAM_WHISTLE.get());
-                        output.accept(AllBlocks.BASE.get());
-                        output.accept(AllBlocks.WINDCHEST_MASTER.get());
-                        output.accept(AllBlocks.WINDCHEST.get());
+        @Override
+        public @NotNull ItemStack makeIcon() {
+            return new ItemStack(AllBlocks.DIAPASON.get());
+        }
 
-                    })
-                    .build());
+        @Override
+        public @NotNull Component getDisplayName() {
+            return Component.translatable("pipeorgans.creativetab.pipes");
+        }
 
-    public static void register(IEventBus eventBus) {
-        CREATIVE_MODE_TABS.register(eventBus);
-    }
+        // listed by hand to keep the order and to include Create's steam whistle
+        @Override
+        public void fillItemList(@NotNull NonNullList<ItemStack> items) {
+            items.add(new ItemStack(AllBlocks.PICCOLO.get()));
+            items.add(new ItemStack(AllBlocks.DIAPASON.get()));
+            items.add(new ItemStack(AllBlocks.TROMPETTE.get()));
+            items.add(new ItemStack(AllBlocks.GEDECKT.get()));
+            items.add(new ItemStack(AllBlocks.GAMBA.get()));
+            items.add(new ItemStack(AllBlocks.NASARD.get()));
+            items.add(new ItemStack(AllBlocks.SUBBASS.get()));
+            items.add(new ItemStack(com.simibubi.create.AllBlocks.STEAM_WHISTLE.get()));
+            items.add(new ItemStack(AllBlocks.BASE.get()));
+            items.add(new ItemStack(AllBlocks.WINDCHEST_MASTER.get()));
+            items.add(new ItemStack(AllBlocks.WINDCHEST.get()));
+        }
+    };
 }

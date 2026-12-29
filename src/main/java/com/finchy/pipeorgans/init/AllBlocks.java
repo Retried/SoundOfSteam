@@ -122,7 +122,7 @@ public class AllBlocks {
     }
 
     private static <T extends Block> void registerPipeBlockItem(String name, RegistryObject<T> block, String octave) {
-        AllItems.ITEMS.register(name, () -> new GenericPipeBlockItem(block.get(), new Item.Properties(), octave));
+        AllItems.ITEMS.register(name, () -> new GenericPipeBlockItem(block.get(), new Item.Properties().tab(AllCreativeModeTabs.PIPE_ORGANS), octave));
     }
 
 
@@ -134,7 +134,7 @@ public class AllBlocks {
     }
 
     private static <T extends Block>RegistryObject<Item> registerBlockItem(String name, RegistryObject<T> block) {
-        return AllItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        return AllItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(AllCreativeModeTabs.PIPE_ORGANS)));
     }
 
 
