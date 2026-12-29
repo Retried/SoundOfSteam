@@ -1,5 +1,10 @@
 # Changelog (Minecraft 1.19.2)
 
+## 0.5.2
+
+- Fixed: windchests and windchest controllers kept their old direction when a structure was rotated or mirrored (schematics, contraptions, ships), which left the pipes on them silent.
+- Fixed: pipes and pipe bases mounted on a wall kept their old direction when a structure was mirrored.
+
 ## 0.5.1
 
 Port of Create: Sound of Steam 0.5.1 by FinchyMcFinch to Minecraft 1.19.2. Unofficial, not supported by the original authors.
